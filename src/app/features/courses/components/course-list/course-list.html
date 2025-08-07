@@ -1,0 +1,51 @@
+<div class="container mx-auto p-8 bg-red-300 min-h-screen">
+    <div >
+        <button (click)="goCreateCourse()" 
+        class="mb-6 px-4 py-2 bg-gray-200 text-gray-800 rounded-xl hover:bg-gray-300 transition-colors duration-300 font-medium" > 
+            Crear Nuevo Curso</button>
+    <h1 class="text-5xl font-extrabold text-center text-gray-500 mb-12 drop-shadow-lg">Pablo's Courses</h1>
+    
+    </div>
+    <div class="mb-8 flex flex-col sm:flex-row items-center justify-center gap-4 p-6 bg-white rounded-xl shadow-md hover:bg-gray-50 ">
+        <input type="text" placeholder="Filtrar por nombre"
+        [(ngModel)]="filterCourse"
+        class="search-input flex-row w-full p-3 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-300 ">
+    </div>
+
+    <div>
+        @if(loading()){
+            <div class="flex flex-col items-center justify-center py-20">
+                <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600 mb-4"></div>
+                <p class="text-lg text-gray-600 font-medium">Cargando cursos...</p>
+            </div>
+        }@else if (error()) {
+            <div class="flex flex-col items-center justify-center py-20">
+                <div class="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg mb-4">
+                    <p class="font-medium">Error cargando los cursos:</p>
+                    <p class="text-sm">{{error()}}</p>
+                </div>
+                <button 
+                    (click)="loadCourses()"
+                    class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors">
+                    Intentar de nuevo
+                </button>
+            </div>
+        }@else {
+            <div class="course-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                @for (course of courses(); track course.id) {
+                    <div class="course-card">
+                        <app-course-card [info]="course" (detail)="showCourse($event)"></app-course-card>
+                    </div>
+                }
+            </div>
+            
+            @if(courses().length === 0 && filterCourse()){
+                <div class="empty-state flex flex-col items-center justify-center py-20">
+                    <div class="text-gray-400 text-6xl mb-4">🔍</div>
+                    <p class="text-lg text-gray-600 font-medium">No se encontraron cursos</p>
+                    <p class="text-sm text-gray-500">Intenta con otro término de búsqueda</p>
+                </div>
+            }
+        }
+    </div>
+</div>

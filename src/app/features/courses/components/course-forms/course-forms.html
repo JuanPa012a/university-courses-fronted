@@ -1,0 +1,56 @@
+<div class="container mx-auto p-8 bg-gray-50 min-h-screen flex justify-center items-start">
+    <div class="w-full max-w-2xl bg-white rounded-xl shadow-lg p-8">
+        <button (click)="goBack()" 
+        class="mb-6 px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors duration-300 font-semibold">
+            Volver
+        </button>
+    <h1 class="text-3xl font-bold text-center text-gray-900 mb-6">CREAR UN NUEVO CURSO!</h1>
+    <form [formGroup]="coursesForm" (submit)="onSave()">
+    <div>
+        <label for="code" class="block text-sm font-medium text-gray-700 mb-1">Codigo</label>
+        <input type="text" id="code" placeholder="Ej: 001"
+        formControlName="code"
+        class="mt-1 block w-full p-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg">
+        
+        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nombre del curso</label>
+        <input type="text" id="name" placeholder="Ej: Matematicas II"
+        formControlName="name"
+        class="mt-1 block w-full p-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg">
+       
+        <div class="grid grid-cols-1 md:grid-cols-2 md:gap-6 ">
+            <div>
+        <label for="credits"class="block text-sm font-medium text-gray-700 mb-1">Creditos</label>
+        <input type="number" id="credits" placeholder="Ej: 4"
+        formControlName="credits"
+        class="mt-1 block w-full p-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg">
+        </div>
+        <div>
+        <label for="professor" class="block text-sm font-medium text-gray-700 mb-1">Profesor</label>
+        <input type="text" id="professor" placeholder="Ej: Carlos Julio"
+        formControlName="professor"
+        class="mt-1 block w-full p-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg">
+        </div>    
+        </div>
+       
+        
+
+        <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Descripcion</label>
+        <textarea type="text" id="description" placeholder="Ej: Curso en matematicas avanzada con modulos..." rows="4"
+        formControlName="description"
+        class="mt-1 block w-full p-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg"></textarea>
+
+        <label for="imageUrl" class="block text-sm font-medium text-gray-700 mb-1">Imagen</label>
+        <input type="text" id="imageUrl" placeholder="Ej: https://matematicas.png"
+        formControlName="imageUrl"
+        class="mt-1 block w-full p-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-lg">
+        <div class="flex justify-end mt-8">
+            <button type="submit" 
+            class="px-6 py-3 bg-blue-600 text-white font-semibold hover:bg-blue-700 rounded-lg shadow-md focus:outline-none focus:ring-2
+            focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >Guardar Curso!</button>
+        </div>
+        
+    </div>
+    </form>
+</div>
+</div>
